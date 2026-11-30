@@ -40,13 +40,14 @@
 
 <h1>Política de privacidad de WakeAgenda</h1>
 
-<p class="updated">Última actualización: 11 de noviembre de 2026</p>
+<p class="updated">Última actualización: 30 de noviembre de 2026</p>
 
 <p>
 WakeAgenda es una aplicación gratuita para Android que integra funciones de agenda,
 información meteorológica, consulta de lugares y acceso a fuentes y servicios de
-radio y televisión. La aplicación puede mostrar publicidad y ofrece una compra
-Premium opcional para eliminar los anuncios.
+radio y televisión, además de un asistente de inteligencia artificial (IA). La
+aplicación puede mostrar publicidad y ofrece compras opcionales: Premium para eliminar
+los anuncios, una suscripción Premium IA y packs de preguntas adicionales para el asistente.
 </p>
 
 <div class="box">
@@ -81,11 +82,14 @@ necesarios para obtener la información solicitada.
 <p>WakeAgenda utiliza servicios externos para proporcionar determinadas funciones:</p>
 
 <ul>
-  <li>Open-Meteo, para información meteorológica y búsqueda de localidades.</li>
+  <li>MET Norway (Instituto Meteorológico de Noruega) y WeatherAPI.com, para la previsión
+  meteorológica y los avisos de mal tiempo. Se envían las coordenadas del lugar consultado
+  (la ubicación actual, la ciudad del usuario o el lugar de un evento).</li>
   <li>OpenStreetMap y Nominatim, para información geográfica y búsqueda de lugares.</li>
   <li>Servicios Overpass basados en OpenStreetMap, para consultar lugares y puntos de interés.</li>
   <li>Google Places, para determinadas búsquedas de lugares cercanos.</li>
   <li>Photon (komoot), basado en OpenStreetMap, para sugerir direcciones mientras se escribe la ubicación de un evento. Se envía el texto escrito y, si se conoce, la posición aproximada de la ciudad del usuario para ordenar las sugerencias por cercanía.</li>
+  <li>Wikipedia, para mostrar información de lugares cercanos a una posición.</li>
   <li>El geocodificador del sistema Android, para completar direcciones y obtener la dirección de la ubicación actual cuando el usuario lo pide.</li>
 </ul>
 
@@ -125,11 +129,65 @@ a la publicidad y al tratamiento de datos. Puedes cambiar o retirar tu consentim
 en cualquier momento desde Más &gt; Privacidad y anuncios.
 </p>
 
-<h2>4. WakeAgenda Premium</h2>
+<h2>4. Asistente de inteligencia artificial</h2>
 
 <p>
-WakeAgenda ofrece una compra opcional denominada Premium destinada a eliminar
-la publicidad de la aplicación.
+WakeAgenda incluye un asistente de IA opcional al que se accede con el botón morado «IA».
+Solo se usa cuando el usuario escribe o dicta una petición; nada se envía si no se utiliza.
+Las respuestas las genera Claude, un modelo de IA de Anthropic, a través de un servidor
+intermedio de WakeAgenda alojado en Cloudflare.
+</p>
+
+<p>Cuando el usuario usa el asistente, se envían:</p>
+
+<ul>
+  <li>El texto de la petición y, para mantener la conversación, como máximo los últimos
+  8 mensajes de la conversación abierta.</li>
+  <li>La fecha y hora del dispositivo, la zona horaria, el idioma de la aplicación y el país.
+  No se envían coordenadas ni la dirección del usuario.</li>
+  <li>En los avisos inteligentes (por ejemplo, «avísame si mañana llueve» o «si se suspende el
+  partido…»), el tema y la condición que deben comprobarse, en el momento de cada comprobación.</li>
+  <li>En las ideas de regalo Premium, los datos que el usuario escribe sobre la persona
+  (relación, edad aproximada, intereses, ocasión y presupuesto). Recomendamos no incluir
+  nombres completos ni otros datos personales innecesarios.</li>
+</ul>
+
+<p>
+Para responder sobre hechos actuales, el asistente puede hacer búsquedas en internet
+mediante la herramienta de búsqueda web de Anthropic, formuladas a partir de la petición.
+Anthropic trata estos datos como proveedor del servicio, conforme a sus condiciones
+comerciales y su política de privacidad.
+</p>
+
+<p>
+El servidor de WakeAgenda no guarda el contenido de las conversaciones ni crea cuentas
+ni perfiles. Para evitar abusos, limita el número de peticiones por dirección IP; Cloudflare
+puede tratar la dirección IP y datos técnicos de la conexión según su propia política.
+La conversación del chat no se conserva en el dispositivo al cerrarlo. Los avisos
+inteligentes y las aperturas programadas (por ejemplo, «abre La 1 mañana a las 07:00»)
+se guardan solo en el dispositivo hasta que se cumplen o se cancelan.
+</p>
+
+<p>
+<strong>Reportar contenido:</strong> si el usuario reporta una respuesta de la IA como
+inapropiada, se envía al servidor el texto de esa respuesta, su tipo y el idioma, sin
+datos identificativos. Estos reportes se conservan un máximo de 180 días para revisarlos
+y mejorar el servicio, y después se eliminan automáticamente.
+</p>
+
+<p>
+Las respuestas de la IA pueden contener errores. No introduzcas en el asistente datos
+sensibles (salud, datos bancarios, contraseñas, etc.). Compartir un resultado por WhatsApp
+u otra aplicación solo ocurre cuando el usuario pulsa «Compartir» y elige la aplicación.
+</p>
+
+<h2>5. Compras: Premium, Premium IA y packs de preguntas</h2>
+
+<p>
+WakeAgenda ofrece compras opcionales: Premium (pago único) para eliminar la publicidad,
+la suscripción Premium IA (mensual o anual) con más preguntas al asistente y funciones de IA
+avanzadas, y packs de preguntas adicionales. Las suscripciones se gestionan y cancelan
+desde Google Play.
 </p>
 
 <p>
@@ -139,21 +197,23 @@ están activas. La aplicación no gestiona directamente los datos bancarios ni l
 datos de la tarjeta utilizada para realizar el pago.
 </p>
 
-<h2>5. Datos almacenados en el dispositivo</h2>
+<h2>6. Datos almacenados en el dispositivo</h2>
 
 <p>
 WakeAgenda puede almacenar localmente en el dispositivo información necesaria para
 el funcionamiento de sus características, como datos relacionados con la agenda,
 preferencias de la aplicación, ubicaciones asociadas a eventos, información
-meteorológica asociada y el estado de determinadas funciones.
+meteorológica asociada, los avisos inteligentes y aperturas programadas pendientes,
+el contador de preguntas al asistente y el estado de determinadas funciones.
 </p>
 
 <p>
-WakeAgenda no utiliza un servidor propio para crear cuentas de usuario ni para
-almacenar de forma centralizada la agenda personal del usuario.
+WakeAgenda no crea cuentas de usuario ni almacena de forma centralizada la agenda
+personal del usuario. Su único servidor propio es el intermediario del asistente de IA
+descrito en el apartado 4.
 </p>
 
-<h2>6. Dictado por voz</h2>
+<h2>7. Dictado por voz</h2>
 
 <p>
 Al pulsar el botón del micrófono en el título o la descripción de un evento, el nombre
@@ -170,7 +230,7 @@ proveedor del reconocimiento de voz, que lo trata conforme a su propia política
 privacidad. El usuario puede escribir el texto a mano en lugar de dictarlo.
 </p>
 
-<h2>7. Radio, televisión y fuentes externas</h2>
+<h2>8. Radio, televisión y fuentes externas</h2>
 
 <p>
 WakeAgenda puede facilitar el acceso a contenidos, emisoras, canales o información
@@ -188,7 +248,7 @@ Al acceder a contenido proporcionado por un servicio externo, dicho proveedor pu
 aplicar sus propias condiciones y políticas de privacidad.
 </p>
 
-<h2>8. Servicios de terceros</h2>
+<h2>9. Servicios de terceros</h2>
 
 <p>
 WakeAgenda depende de servicios y tecnologías proporcionados por terceros para
@@ -199,9 +259,13 @@ algunas de sus funciones. Entre ellos pueden encontrarse:
   <li>Google Play y Google Play Billing.</li>
   <li>Google AdMob / Google Mobile Ads.</li>
   <li>Redes de mediación de AdMob: Meta Audience Network, AppLovin y Unity Ads.</li>
+  <li>Anthropic (modelo de IA Claude y búsqueda web), solo cuando se usa el asistente de IA.</li>
+  <li>Cloudflare, que aloja el servidor intermedio del asistente de IA.</li>
   <li>Google Places.</li>
-  <li>Open-Meteo.</li>
+  <li>MET Norway y WeatherAPI.com.</li>
   <li>OpenStreetMap, Nominatim y servicios Overpass.</li>
+  <li>Wikipedia.</li>
+  <li>Apple Podcasts (búsqueda de podcasts de iTunes), solo con el texto buscado y el país.</li>
   <li>Photon (komoot).</li>
   <li>Servicio de reconocimiento de voz del dispositivo (normalmente Google), solo cuando el usuario usa el botón del micrófono.</li>
   <li>Aplicaciones de mapas instaladas (Google Maps, Waze u otras): solo cuando el usuario pulsa «Ir», WakeAgenda les pasa la dirección del evento para mostrar la ruta.</li>
@@ -213,7 +277,7 @@ Cada proveedor puede tratar determinados datos de acuerdo con sus propias polít
 de privacidad y condiciones de servicio.
 </p>
 
-<h2>9. Control del usuario</h2>
+<h2>10. Control del usuario</h2>
 
 <p>El usuario puede, según las funciones disponibles en su dispositivo:</p>
 
@@ -221,18 +285,22 @@ de privacidad y condiciones de servicio.
   <li>Conceder o retirar los permisos de ubicación desde los ajustes de Android.</li>
   <li>Introducir manualmente lugares cuando no desee utilizar la ubicación del dispositivo.</li>
   <li>Gestionar las opciones de privacidad y consentimiento publicitario cuando estén disponibles.</li>
-  <li>Adquirir la opción Premium para eliminar los anuncios.</li>
+  <li>No usar el asistente de IA: es opcional y nada se le envía si no se utiliza.</li>
+  <li>Cancelar los avisos inteligentes pendientes desde «Pendientes» en el chat de la IA.</li>
+  <li>Adquirir la opción Premium para eliminar los anuncios, y gestionar o cancelar la suscripción Premium IA desde Google Play.</li>
   <li>Desinstalar WakeAgenda y eliminar los datos locales asociados a la aplicación mediante las opciones proporcionadas por Android.</li>
 </ul>
 
-<h2>10. Menores</h2>
+<h2>11. Menores</h2>
 
 <p>
 WakeAgenda no está diseñada específicamente como un servicio dirigido a menores
 ni ofrece funciones sociales, mensajería entre usuarios o creación de perfiles públicos.
+El modelo de IA utilizado incorpora las salvaguardas de seguridad de Anthropic, y cualquier
+respuesta del asistente puede reportarse desde la propia aplicación.
 </p>
 
-<h2>11. Seguridad</h2>
+<h2>12. Seguridad</h2>
 
 <p>
 WakeAgenda utiliza las funcionalidades de seguridad proporcionadas por Android,
@@ -241,11 +309,12 @@ externos utilizados por la aplicación se realizan mediante conexiones de red se
 cuando el proveedor correspondiente las ofrece.
 </p>
 
-<h2>12. Conservación y eliminación de datos</h2>
+<h2>13. Conservación y eliminación de datos</h2>
 
 <p>
-WakeAgenda no utiliza un servidor propio para almacenar de forma centralizada
-los datos personales, la agenda o el historial de actividad del usuario.
+WakeAgenda no almacena de forma centralizada los datos personales, la agenda ni el
+historial de actividad del usuario. La única excepción son los reportes de contenido
+de IA, que se conservan un máximo de 180 días (apartado 4).
 </p>
 
 <p>
@@ -261,7 +330,8 @@ los ajustes de Android o desinstalando WakeAgenda.
 
 <p>
 La información tratada por servicios externos utilizados por WakeAgenda, como
-Google Play, Google AdMob y sus redes de mediación, Google Places, Open-Meteo u OpenStreetMap, está sujeta
+Google Play, Google AdMob y sus redes de mediación, Anthropic, Cloudflare, Google Places,
+MET Norway, WeatherAPI.com u OpenStreetMap, está sujeta
 también a las políticas de conservación y eliminación de esos proveedores.
 </p>
 
@@ -270,7 +340,7 @@ Si el usuario necesita realizar una consulta relacionada con sus datos o con est
 política de privacidad, puede contactar mediante
 <a href="mailto:pablo.prieto.recio@gmail.com">pablo.prieto.recio@gmail.com</a>.
 </p>
-<h2>13. Cambios en esta política</h2>
+<h2>14. Cambios en esta política</h2>
 
 <p>
 Esta política de privacidad puede actualizarse cuando cambien las funciones de
@@ -278,7 +348,7 @@ WakeAgenda, los servicios externos utilizados o los requisitos legales y de
 Google Play. La fecha de la última actualización aparecerá al principio de esta página.
 </p>
 
-<h2>14. Contacto</h2>
+<h2>15. Contacto</h2>
 
 <p>
 Para consultas relacionadas con la privacidad o el tratamiento de datos en WakeAgenda:
